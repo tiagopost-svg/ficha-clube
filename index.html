@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ficha ACEU - Clube de Tiro</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @media print {
+            body { background: white; padding: 0; }
+            .no-print { display: none; }
+            .print-only { display: block !important; }
+            .page-break { page-break-before: always; }
+        }
+        .uppercase { text-transform: uppercase; }
+    </style>
+    <script>
+        function maskCPF(i){
+            let v = i.value.replace(/\D/g,"");
+            v = v.replace(/(\d{3})(\d)/,"$1.$2");
+            v = v.replace(/(\d{3})(\d)/,"$1.$2");
+            v = v.replace(/(\d{3})(\d{1,2})$/,"$1-$2");
+            i.value = v;
+        }
+        function maskPhone(i){
+            let v = i.value.replace(/\D/g,"");
+            v = v.replace(/^(\d{2})(\d)/g,"($1) $2");
+            v = v.replace(/(\d)(\d{4})$/,"$1-$2");
+            i.value = v;
+        }
+        function maskCEP(i){
+            let v = i.value.replace(/\D/g,"");
+            v = v.replace(/^(\d{5})(\d)/,"$1-$2");
+            i.value = v;
+        }
+        function onlyLetters(i) {
+            i.value = i.value.replace(/[^a-zA-ZáàâãéèêíïóôõöúçñÁÀÂÃÉÈÍÏÓÔÕÖÚÇÑ\s]/g, "");
+        }
+    </script>
+</head>
+<body class="bg-gray-200 min-h-screen p-4">
+
+    <div id="formContainer" class="bg-white p-8 rounded-lg shadow-lg max-w-4xl mx-auto my-8 no-print">
+        <h2 class="text-3xl font-bold text-center text-gray-800 mb-2">Ficha de Filiação Online</h2>
+        <p class="text-center text-gray-500 mb-8 text-sm uppercase font-bold">Associação Cultural Esportiva União (Dep. de Tiro)</p>
+        
+        <form id="filiacaoForm" class="space-y-6">
+            
+            <div class="border-b border-gray-300 pb-4">
+                <h3 class="text-lg font-semibold text-gray-800 bg-gray-100 p-2 mb-4 uppercase">1. Dados Cadastrais</h3>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div class="md:col-span-2">
+                        <label class="block text-xs font-bold text-gray-700">NOME COMPLETO</label>
+                        <input type="text" id="nome" oninput="onlyLetters(this)" required class="mt-1 block w-full px-2 py-1 border border-gray-400 rounded-sm uppercase">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-gray-700">ESTADO CIVIL</label>
+                        <input type="text" id="estadoCivil" oninput="onlyLetters(this)" required class="mt-1 block w-full px-2 py-1 border border-gray-400 rounded-sm uppercase">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-gray-700">DATA DE NASCIMENTO</label>
+                        <input type="date" id="nascimento" required class="mt-1 block w-full px-2 py-1 border border-gray-400 rounded-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-gray-700">NATURALIDADE (CIDADE)</label>
+                        <input type="text" id="natCidade" oninput="onlyLetters(this)" required class="mt-1 block w-full px-2 py-1 border border-gray-400 rounded-sm uppercase">
+                    </div>
+                    <div class="flex gap-2">
+                        <div class="w-1/3">
+                            <label class="block text-xs font-bold text-gray-700">UF</label>
+                            <input type="text" id="natUF" oninput="onlyLetters(this)" maxlength="2" required class="mt-1 block w-full px-2 py-1 border border-gray-400 rounded-sm uppercase">
+                        </div>
+                        <div class="w-2/3">
+                            <label class="block text-xs font-bold text-gray-700">PAÍS</label>
+                            <input type="text" id="natPais" oninput="onlyLetters(this)" required class="mt-1 block w-full px-2 py-1 border border-gray-400 rounded-sm uppercase">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-gray-700">RG</label>
+                        <input type="text" id="rg" required class="mt-1 block w-full px-2 py-1 border border-gray-400 rounded-sm uppercase">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-gray-700">DATA EMISSÃO</label>
+                        <input type="date" id="rgData" required class="mt-1 block w-full px-2 py-1 border border-gray-400 rounded-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-gray-700">ÓRGÃO EXPEDIDOR</label>
+                        <input type="text" id="rgOrgao" oninput="onlyLetters(this)" placeholder="SSP RS" required class="mt-1 block w-full px-2 py-1 border border-gray-400 rounded-sm uppercase">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-gray-700">CPF</label>
+                        <input type="text" id="cpf" oninput="maskCPF(this)" maxlength="14" required class="mt-1 block w-full px-2 py-1 border border-gray-400 rounded-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-gray-700">CR POSSUI?</label>
+                        <select id="crSelect" class="mt-1 block w-full px-2 py-1 border border-gray-400 rounded-sm">
+                            <option value="NÃO">NÃO</option>
+                            <option value="SIM">SIM</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-gray-700">Nº CR / VALIDADE</label>
+                        <div class="flex gap-2">
+                            <input type="text" id="crNumero" placeholder="Nº" class="mt-1 block w-2/3 px-2 py-1 border border-gray-400 rounded-sm uppercase">
+                            <input type="date" id="crValidade" class="mt-1 block w-1/3 px-2 py-1 border border-gray-400 rounded-sm">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="border-b border-gray-300 pb-4">
+                <h3 class="text-lg font-semibold text-gray-800 bg-gray-100 p-2 mb-4 uppercase">2. Filiação e Profissão</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <input type="text" id="pai" oninput="onlyLetters(this)" placeholder="NOME DO PAI" class="px-2 py-1 border border-gray-400 uppercase">
+                    <input type="text" id="mae" oninput="onlyLetters(this)" placeholder="NOME DA MÃE" class="px-2 py-1 border border-gray-400 uppercase">
+                    <input type="text" id="formacao" oninput="onlyLetters(this)" placeholder="ESCOLARIDADE" class="px-2 py-1 border border-gray-400 uppercase">
+                    <input type="text" id="profissao" oninput="onlyLetters(this)" placeholder="PROFISSÃO" class="px-2 py-1 border border-gray-400 uppercase">
+                </div>
+            </div>
+
+            <div class="border-b border-gray-300 pb-4">
+                <h3 class="text-lg font-semibold text-gray-800 bg-gray-100 p-2 mb-4 uppercase">3. Endereço e Contatos</h3>
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                    <input type="text" id="rua" placeholder="RUA/AV" class="md:col-span-3 px-2 py-1 border border-gray-400 uppercase">
+                    <input type="text" id="numero" placeholder="Nº" class="px-2 py-1 border border-gray-400 uppercase">
+                    <input type="text" id="bairro" placeholder="BAIRRO" class="md:col-span-2 px-2 py-1 border border-gray-400 uppercase">
+                    <input type="text" id="cidade" oninput="onlyLetters(this)" placeholder="CIDADE" class="px-2 py-1 border border-gray-400 uppercase">
+                    <input type="text" id="uf" maxlength="2" placeholder="UF" class="px-2 py-1 border border-gray-400 uppercase">
+                    <input type="text" id="cep" oninput="maskCEP(this)" maxlength="9" placeholder="CEP" class="px-2 py-1 border border-gray-400">
+                    <input type="tel" id="cel1" oninput="maskPhone(this)" placeholder="CELULAR" class="px-2 py-1 border border-gray-400">
+                    <input type="tel" id="telRes" oninput="maskPhone(this)" placeholder="TEL. RESIDENCIAL" class="px-2 py-1 border border-gray-400">
+                    <input type="email" id="email" placeholder="E-MAIL" class="md:col-span-2 px-2 py-1 border border-gray-400 lowercase">
+                </div>
+            </div>
+
+            <div class="border-b border-gray-300 pb-4">
+                <h3 class="text-lg font-semibold text-gray-800 bg-gray-100 p-2 mb-4 uppercase">4. Selfie e Documentos</h3>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="bg-blue-50 p-4 border border-blue-200 rounded-md">
+                        <label class="block text-sm font-bold text-gray-800 mb-2 uppercase">1. Foto de Rosto (Selfie)</label>
+                        <ul class="text-xs text-gray-600 list-disc pl-4 mb-3 space-y-1">
+                            <li>Posicione o telemóvel na altura dos olhos.</li>
+                            <li>Fique num local bem iluminado.</li>
+                            <li>Retire óculos escuros, bonés ou chapéus.</li>
+                            <li>Mantenha uma expressão neutra.</li>
+                        </ul>
+                        <input type="file" id="selfie" accept="image/*" capture="user" required class="block w-full text-sm text-gray-700 file:bg-blue-600 file:text-white file:border-0 file:px-4 file:py-2 file:rounded-md file:cursor-pointer hover:file:bg-blue-700">
+                    </div>
+
+                    <div class="bg-gray-50 p-4 border border-gray-200 rounded-md space-y-4">
+                        <div>
+                            <label class="block text-sm font-bold text-gray-800 mb-1 uppercase">2. Documento de Identidade</label>
+                            <p class="text-xs text-gray-500 mb-2">Envie uma foto legível ou PDF da sua CNH ou RG (Frente e Verso).</p>
+                            <input type="file" id="docIdentidade" accept="image/*,.pdf" required class="block w-full text-sm text-gray-700 file:bg-gray-200 file:border-0 file:px-3 file:py-1 file:rounded-md file:cursor-pointer">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-bold text-gray-800 mb-1 uppercase">3. Cópia do CR (Opcional)</label>
+                            <p class="text-xs text-gray-500 mb-2">Se informou possuir CR, anexe uma cópia aqui.</p>
+                            <input type="file" id="docCR" accept="image/*,.pdf" class="block w-full text-sm text-gray-700 file:bg-gray-200 file:border-0 file:px-3 file:py-1 file:rounded-md file:cursor-pointer">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-gray-100 p-4 rounded-md space-y-3">
+                <div class="flex items-start">
+                    <input id="termoVeracidade" type="checkbox" required class="w-5 h-5 mt-0.5 border-gray-400 rounded cursor-pointer">
+                    <label for="termoVeracidade" class="ml-2 text-xs font-medium text-gray-800 cursor-pointer">
+                        Declaro que as informações prestadas são verdadeiras e assumo total responsabilidade sobre os documentos enviados.
+                    </label>
+                </div>
+                <div class="flex items-start">
+                    <input id="termoLGPD" type="checkbox" required class="w-5 h-5 mt-0.5 border-gray-400 rounded cursor-pointer">
+                    <label for="termoLGPD" class="ml-2 text-xs font-medium text-gray-800 cursor-pointer">
+                        <strong>Termo LGPD:</strong> Consinto com a coleta e tratamento dos meus dados pessoais e sensíveis (incluindo biometria e documentos) pela Associação Cultural Esportiva União, exclusivamente para fins de cadastro, controlo de acesso e cumprimento de obrigações legais, conforme a Lei Geral de Proteção de Dados (Lei nº 13.709/2018).
+                    </label>
+                </div>
+            </div>
+
+            <button type="submit" id="submitBtn" class="w-full py-4 bg-blue-800 text-white font-bold rounded-md hover:bg-blue-900 transition uppercase shadow-lg">Enviar Dados e Gerar Ficha para Impressão</button>
+        </form>
+    </div>
+
+    <div id="printView" class="hidden print-only bg-white p-10 max-w-[210mm] mx-auto text-black font-serif border border-gray-300">
+        <div class="text-center border-b-2 border-black pb-4 mb-6">
+            <h1 class="text-xl font-bold uppercase">Associação Cultural Esportiva União</h1>
+            <h2 class="text-lg font-bold uppercase">(Departamento de Tiro)</h2>
+            <p class="text-sm mt-2">FICHA DE CADASTRO PARA SÓCIO</p>
+        </div>
+
+        <div class="space-y-4 text-sm leading-relaxed">
+            <p><strong>NOME:</strong> <span id="p_nome" class="uppercase"></span></p>
+            <div class="grid grid-cols-2">
+                <p><strong>ESTADO CIVIL:</strong> <span id="p_estCivil" class="uppercase"></span></p>
+                <p><strong>DATA NASC.:</strong> <span id="p_nasc"></span></p>
+            </div>
+            <p><strong>NATURALIDADE:</strong> <span id="p_natural" class="uppercase"></span></p>
+            <div class="grid grid-cols-3">
+                <p><strong>RG:</strong> <span id="p_rg" class="uppercase"></span></p>
+                <p><strong>ÓRGÃO:</strong> <span id="p_rgOrgao" class="uppercase"></span></p>
+                <p><strong>EMISSÃO:</strong> <span id="p_rgData"></span></p>
+            </div>
+            <div class="grid grid-cols-2">
+                <p><strong>CPF:</strong> <span id="p_cpf"></span></p>
+                <p><strong>CR:</strong> <span id="p_cr" class="uppercase"></span></p>
+            </div>
+            <p><strong>FILIAÇÃO:</strong> <span id="p_filiacao" class="uppercase"></span></p>
+            <p><strong>ESCOLARIDADE/PROFISSÃO:</strong> <span id="p_profissao" class="uppercase"></span></p>
+            <p><strong>ENDEREÇO:</strong> <span id="p_endereco" class="uppercase"></span></p>
+            <div class="grid grid-cols-2">
+                <p><strong>CEP:</strong> <span id="p_cep"></span></p>
+                <p><strong>TEL. CELULAR:</strong> <span id="p_cel"></span></p>
+            </div>
+            <p><strong>E-MAIL:</strong> <span id="p_email" class="lowercase"></span></p>
+        </div>
+
+        <div class="mt-10 text-justify text-sm italic">
+            O signatário do presente documento requer sua filiação junto ao Departamento de Tiro da Associação Cultural Esportiva União, declarando a veracidade das informações e consentindo com o tratamento de seus dados conforme a LGPD. Teutônia, <span id="p_hoje"></span>.
+        </div>
+
+        <div class="mt-20 grid grid-cols-2 gap-10 text-center text-xs">
+            <div class="border-t border-black pt-2">ASSINATURA DO ASSOCIADO</div>
+            <div class="border-t border-black pt-2">PRESIDENTE DA ASSOCIAÇÃO</div>
+        </div>
+        
+        <button onclick="window.print()" class="no-print mt-10 w-full py-2 bg-green-700 text-white font-bold rounded uppercase">Clique aqui para Imprimir esta Ficha</button>
+    </div>
+
+    <script>
+        const form = document.getElementById('filiacaoForm');
+        const submitBtn = document.getElementById('submitBtn');
+        
+        // --- O SEU LINK ATUALIZADO AQUI ---
+        const scriptURL = 'https://script.google.com/macros/s/AKfycbyMFOQ2XT6IZLw8t0s9xnNPFH-lTv86-ilR7JVK2u4500euaqZSp2AsaY9vqeqvdImCPg/exec';
+
+        // Função para converter e comprimir arquivos
+        const processarArquivo = (file) => new Promise((resolve, reject) => {
+            if (!file) return resolve("");
+
+            if (file.type === "application/pdf") {
+                const reader = new FileReader();
+                reader.readAsDataURL(file);
+                reader.onload = () => resolve(reader.result);
+                reader.onerror = error => reject(error);
+                return;
+            }
+
+            const reader = new FileReader();
+            reader.readAsDataURL(file);
+            reader.onload = (event) => {
+                const img = new Image();
+                img.src = event.target.result;
+                img.onload = () => {
+                    const canvas = document.createElement('canvas');
+                    const MAX_WIDTH = 1200;
+                    const MAX_HEIGHT = 1200;
+                    let width = img.width;
+                    let height = img.height;
+
+                    if (width > height) {
+                        if (width > MAX_WIDTH) {
+                            height *= MAX_WIDTH / width;
+                            width = MAX_WIDTH;
+                        }
+                    } else {
+                        if (height > MAX_HEIGHT) {
+                            width *= MAX_HEIGHT / height;
+                            height = MAX_HEIGHT;
+                        }
+                    }
+
+                    canvas.width = width;
+                    canvas.height = height;
+                    const ctx = canvas.getContext('2d');
+                    ctx.drawImage(img, 0, 0, width, height);
+
+                    const dataUrl = canvas.toDataURL('image/jpeg', 0.6);
+                    resolve(dataUrl);
+                };
+            };
+            reader.onerror = error => reject(error);
+        });
+
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            submitBtn.innerText = 'COMPRIMINDO FOTOS E ENVIANDO...';
+            submitBtn.disabled = true;
+            submitBtn.classList.add('opacity-50');
+
+            try {
+                const selfieFile = document.getElementById('selfie').files[0];
+                const docFile = document.getElementById('docIdentidade').files[0];
+                const crFile = document.getElementById('docCR').files[0];
+
+                const [selfieB64, docB64, crB64] = await Promise.all([
+                    processarArquivo(selfieFile),
+                    processarArquivo(docFile),
+                    processarArquivo(crFile)
+                ]);
+
+                const payload = {
+                    nome: document.getElementById('nome').value,
+                    estadoCivil: document.getElementById('estadoCivil').value,
+                    nascimento: document.getElementById('nascimento').value,
+                    naturalidade: `${document.getElementById('natCidade').value}/${document.getElementById('natUF').value} - ${document.getElementById('natPais').value}`,
+                    rgCompleto: `${document.getElementById('rg').value} (${document.getElementById('rgOrgao').value}) em ${document.getElementById('rgData').value}`,
+                    cpf: document.getElementById('cpf').value,
+                    filiacao: `PAI: ${document.getElementById('pai').value} | MÃE: ${document.getElementById('mae').value}`,
+                    escolaridadeProf: `${document.getElementById('formacao').value} | ${document.getElementById('profissao').value}`,
+                    cr: document.getElementById('crSelect').value,
+                    numeroCr: document.getElementById('crNumero').value || "-",
+                    validadeCr: document.getElementById('crValidade').value || "-",
+                    cep: document.getElementById('cep').value,
+                    enderecoCompleto: `${document.getElementById('rua').value}, ${document.getElementById('numero').value} - ${document.getElementById('bairro').value} - ${document.getElementById('cidade').value}/${document.getElementById('uf').value}`,
+                    cel1: document.getElementById('cel1').value,
+                    telRes: document.getElementById('telRes').value || "-",
+                    email: document.getElementById('email').value,
+                    lgpd: document.getElementById('termoLGPD').checked ? "Aceitou" : "Não Aceitou",
+                    selfieBase64: selfieB64,
+                    docBase64: docB64,
+                    crBase64: crB64
+                };
+
+                const response = await fetch(scriptURL, { method: 'POST', body: JSON.stringify(payload) });
+                const data = await response.json();
+
+                if(data.status === 'sucesso') {
+                    document.getElementById('p_nome').innerText = payload.nome;
+                    document.getElementById('p_estCivil').innerText = payload.estadoCivil;
+                    document.getElementById('p_nasc').innerText = payload.nascimento.split('-').reverse().join('/');
+                    document.getElementById('p_natural').innerText = payload.naturalidade;
+                    document.getElementById('p_rg').innerText = document.getElementById('rg').value;
+                    document.getElementById('p_rgOrgao').innerText = document.getElementById('rgOrgao').value;
+                    document.getElementById('p_rgData').innerText = document.getElementById('rgData').value.split('-').reverse().join('/');
+                    document.getElementById('p_cpf').innerText = payload.cpf;
+                    document.getElementById('p_cr').innerText = `${payload.cr} - Nº ${payload.numeroCr} (Val: ${payload.validadeCr.split('-').reverse().join('/')})`;
+                    document.getElementById('p_filiacao').innerText = payload.filiacao;
+                    document.getElementById('p_profissao').innerText = payload.escolaridadeProf;
+                    document.getElementById('p_endereco').innerText = payload.enderecoCompleto;
+                    document.getElementById('p_cep').innerText = payload.cep;
+                    document.getElementById('p_cel').innerText = payload.cel1;
+                    document.getElementById('p_email').innerText = payload.email;
+                    document.getElementById('p_hoje').innerText = new Date().toLocaleDateString('pt-BR');
+
+                    document.getElementById('formContainer').style.display = 'none';
+                    document.getElementById('printView').classList.remove('hidden');
+                    window.scrollTo(0,0);
+                    alert('Cadastro concluído! Imprima a sua ficha abaixo.');
+                } else {
+                    alert('Erro retornado pelo servidor: ' + data.mensagem);
+                }
+            } catch (error) {
+                alert('Erro fatal de conexão: O tamanho dos arquivos pode ser muito grande ou a internet falhou.');
+                console.error(error);
+            } finally {
+                submitBtn.innerText = 'ENVIAR DADOS E GERAR FICHA';
+                submitBtn.disabled = false;
+                submitBtn.classList.remove('opacity-50');
+            }
+        });
+    </script>
+</body>
+</html>
